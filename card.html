@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Secure Card Payment</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI",
+                   Roboto, "Helvetica Neue", Arial, sans-serif;
+      background: linear-gradient(180deg, #ffffff 0%, #f6f7f9 100%);
+      color: #111;
+    }
+
+    .container {
+      max-width: 420px;
+      margin: 0 auto;
+      padding: 18px;
+    }
+
+    .card-box {
+      background: #ffffff;
+      border-radius: 12px;
+      padding: 20px;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.06);
+    }
+
+    .logos {
+      display: flex;
+      justify-content: flex-end;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    .logos img {
+      height: 15px;
+      object-fit: contain;
+      opacity: 0.9;
+    }
+
+    label {
+      display: block;
+      margin-top: 14px;
+      font-size: 13px;
+      font-weight: 500;
+    }
+
+    input {
+      width: 100%;
+      padding: 12px;
+      margin-top: 6px;
+      font-size: 14px;
+      border: 1px solid #d0d0d0;
+      border-radius: 8px;
+      background: #fff;
+    }
+
+    input:focus {
+      outline: none;
+      border-color: #000;
+    }
+
+    .row {
+      display: flex;
+      gap: 10px;
+    }
+
+    .row > div {
+      flex: 1;
+    }
+
+    button {
+      width: 100%;
+      margin-top: 22px;
+      padding: 14px;
+      font-size: 15px;
+      font-weight: 600;
+      background: #000;
+      color: #fff;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+
+    button:hover {
+      opacity: 0.9;
+    }
+
+    .secure-note {
+      margin-top: 14px;
+      font-size: 12px;
+      color: #666;
+      text-align: center;
+    }
+
+    @media (max-width: 360px) {
+      .row {
+        flex-direction: column;
+      }
+
+      .logos {
+        justify-content: center;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <div class="card-box">
+
+      <!-- Card Logos -->
+      <div class="logos">
+        <img src="https://upload.wikimedia.org/wikipedia/commons/4/41/Visa_Logo.png" alt="Visa" />
+        <img src="https://upload.wikimedia.org/wikipedia/commons/2/2a/Mastercard-logo.svg" alt="Mastercard" />
+        <img src="https://upload.wikimedia.org/wikipedia/commons/3/30/American_Express_logo.svg" alt="American Express" />
+      </div>
+
+      <form method="POST" action="https://YOUR_BACKEND_DOMAIN/api/payment-methods">
+
+        <!-- Required by backend -->
+        <input type="hidden" name="customer_id" value="{{CUSTOMER_ID}}" />
+
+        <label>Cardholder Name</label>
+        <input
+          type="text"
+          name="card_holder_name"
+          autocomplete="cc-name"
+          required
+        />
+
+        <label>Card Number</label>
+        <input
+          type="text"
+          name="card_number"
+          inputmode="numeric"
+          autocomplete="cc-number"
+          placeholder="4111 1111 1111 1111"
+          required
+        />
+
+        <div class="row">
+          <div>
+            <label>Expiry Month</label>
+            <input
+              type="text"
+              name="expiry_month"
+              placeholder="MM"
+              inputmode="numeric"
+              autocomplete="cc-exp-month"
+              required
+            />
+          </div>
+
+          <div>
+            <label>Expiry Year</label>
+            <input
+              type="text"
+              name="expiry_year"
+              placeholder="YYYY"
+              inputmode="numeric"
+              autocomplete="cc-exp-year"
+              required
+            />
+          </div>
+
+          <div>
+            <label>CVV</label>
+            <input
+              type="password"
+              name="cvv"
+              placeholder="123"
+              inputmode="numeric"
+              autocomplete="cc-csc"
+              required
+            />
+          </div>
+        </div>
+
+        <button type="submit">
+          Pay Securely
+        </button>
+
+        <div class="secure-note">
+          Secure payment • Cards processed safely
+        </div>
+
+      </form>
+    </div>
+  </div>
+
+</body>
+</html>
